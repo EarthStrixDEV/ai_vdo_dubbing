@@ -1,0 +1,37 @@
+# config.yaml — AI Video Dubbing Pipeline
+# Defaults mirror spec §8. Override with `--config path/to/override.yaml`.
+
+pipeline:
+  tmp_dir: ./tmp
+  output_dir: ./output
+  clean_tmp_after: true
+
+whisper:
+  model_id: openai/whisper-large-v3
+  language: auto
+  beam_size: 5
+  word_timestamps: true
+  min_segment_duration: 0.3
+  max_segment_duration: 15.0
+  confidence_threshold: -1.0
+
+translator:
+  model_id: typhoon-ai/typhoon-7b
+  quantization: 4bit
+  batch_size: 4
+  temperature: 0.3
+  max_new_tokens: 512
+
+tts:
+  model_name: tts_models/multilingual/multi-dataset/xtts_v2
+  language: th
+  speaker_wav: null
+  speed_min: 0.6
+  speed_max: 1.8
+
+audio:
+  original_vol_db: -18.0
+  dubbed_vol_db: 0.0
+  output_sample_rate: 44100
+  normalize: true
+  normalize_peak_db: -3.0

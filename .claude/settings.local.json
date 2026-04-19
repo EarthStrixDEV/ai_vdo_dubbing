@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m py_compile dub.py install.py modules/__init__.py modules/errors.py modules/extractor.py modules/transcriber.py modules/translator.py modules/synthesizer.py modules/assembler.py)",
+      "Bash(python dub.py --help)",
+      "Bash(python -c \"import sys; print\\('executable:', sys.executable\\)\")",
+      "Bash(python -m pip --version)",
+      "Bash(which ffmpeg *)",
+      "Bash(which nvidia-smi *)",
+      "Bash(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader)"
+    ]
+  }
+}
